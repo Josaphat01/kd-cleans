@@ -1,8 +1,10 @@
 import { useState } from 'react'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faFire, faCouch, faUtensils, faWrench } from '@fortawesome/free-solid-svg-icons'
 
 const transformations = [
   {
-    icon: '🔥',
+    icon: faFire,
     title: 'Sinistre / Incendie',
     desc: 'Décontamination complète après incendie — suies, odeurs, dommages',
     avantSrc: '/avant-apres/avant-sinistre.jpg',
@@ -11,7 +13,7 @@ const transformations = [
     apresLabel: 'Après intervention KD Cleans',
   },
   {
-    icon: '🛋️',
+    icon: faCouch,
     title: 'Débarras / Chambre',
     desc: 'Débarras complet, désinfection et nettoyage en profondeur',
     avantSrc: '/avant-apres/avant-chambre.jpg',
@@ -20,7 +22,7 @@ const transformations = [
     apresLabel: 'Après intervention KD Cleans',
   },
   {
-    icon: '🍳',
+    icon: faUtensils,
     title: 'Cuisine',
     desc: 'Dégraissage complet, plans de travail, électroménager',
     avantSrc: '/avant-apres/avant-cuisine.jpg',
@@ -29,7 +31,7 @@ const transformations = [
     apresLabel: 'Après intervention KD Cleans',
   },
   {
-    icon: '🏚️',
+    icon: faWrench,
     title: 'Remise en état',
     desc: 'Remise en état complète après sinistre — couloirs, pièces de vie',
     avantSrc: '/avant-apres/avant-remise.jpg',
@@ -77,7 +79,7 @@ export default function AvantApres() {
               className={`avantapres__tab ${active === i ? 'avantapres__tab--active' : ''}`}
               onClick={() => { setActive(i); setSliderPos(50) }}
             >
-              <span>{t.icon}</span>
+              <FontAwesomeIcon icon={t.icon} />
               {t.title}
             </button>
           ))}
@@ -142,7 +144,7 @@ export default function AvantApres() {
 
         {/* DESC */}
         <p className="avantapres__desc">
-          {current.icon} <strong>{current.title}</strong> — {current.desc}
+          <FontAwesomeIcon icon={current.icon} /> <strong>{current.title}</strong> — {current.desc}
         </p>
 
         {/* CTA */}

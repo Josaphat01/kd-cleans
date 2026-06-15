@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faComments, faPhone, faEnvelope } from '@fortawesome/free-solid-svg-icons'
 
 const faqs = [
   {
@@ -73,19 +75,19 @@ export default function FAQ() {
 
           {/* ENCART CONTACT */}
           <div className="faq__contact">
-            <div className="faq__contact-icon">💬</div>
+            <div className="faq__contact-icon"><FontAwesomeIcon icon={faComments} /></div>
             <h3>Vous avez une autre question ?</h3>
             <p>Notre équipe est disponible pour répondre à toutes vos questions par téléphone ou email.</p>
             <div className="faq__contact-links">
               <a href="tel:0613853326" className="faq__contact-link">
-                <span>📞</span>
+                <FontAwesomeIcon icon={faPhone} />
                 <div>
                   <strong>06 13 85 33 26</strong>
                   <span>Lun — Ven</span>
                 </div>
               </a>
               <a href="mailto:kdcleanspro@gmail.com" className="faq__contact-link">
-                <span>✉️</span>
+                <FontAwesomeIcon icon={faEnvelope} />
                 <div>
                   <strong>kdcleanspro@gmail.com</strong>
                   <span>Réponse sous 24h</span>

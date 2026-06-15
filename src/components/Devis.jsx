@@ -1,25 +1,39 @@
 import { useState, useRef } from 'react'
 import emailjs from '@emailjs/browser'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import {
+  faHouse, faHouseChimney, faBuilding, faKey, faHammer, faCouch, faLeaf,
+  faBroom, faUser, faCheck, faPhone, faEnvelope, faLocationDot,
+  faStore, faBox, faClipboardList
+} from '@fortawesome/free-solid-svg-icons'
 
 const EMAILJS_SERVICE_ID = 'service_sv3nmwq'
 const EMAILJS_TEMPLATE_ID = 'template_bcxyl5i'
 const EMAILJS_PUBLIC_KEY = 'kJUk30CONnk6CW_9B'
 
 const services = [
-  { label: 'Nettoyage résidentiel', icon: '🏠', desc: 'Appartements, maisons, villas' },
-  { label: 'Nettoyage professionnel', icon: '🏢', desc: 'Bureaux, commerces, locaux' },
-  { label: 'Fin de bail', icon: '🔑', desc: 'Récupérez votre dépôt de garantie' },
-  { label: 'Après travaux', icon: '🔨', desc: 'Remise en état après chantier' },
-  { label: 'Canapés & tapis', icon: '🛋️', desc: 'Nettoyage textiles & moquettes' },
-  { label: 'Entretien régulier', icon: '🌿', desc: 'Hebdomadaire ou mensuel' },
+  { label: 'Nettoyage résidentiel', icon: faHouse, desc: 'Appartements, maisons, villas' },
+  { label: 'Nettoyage professionnel', icon: faBuilding, desc: 'Bureaux, commerces, locaux' },
+  { label: 'Fin de bail', icon: faKey, desc: 'Récupérez votre dépôt de garantie' },
+  { label: 'Après travaux', icon: faHammer, desc: 'Remise en état après chantier' },
+  { label: 'Canapés & tapis', icon: faCouch, desc: 'Nettoyage textiles & moquettes' },
+  { label: 'Entretien régulier', icon: faLeaf, desc: 'Hebdomadaire ou mensuel' },
 ]
 
 const etapes = [
-  { numero: 1, titre: 'Service', icone: '🧹' },
-  { numero: 2, titre: 'Logement', icone: '🏠' },
-  { numero: 3, titre: 'Coordonnées', icone: '👤' },
-  { numero: 4, titre: 'Confirmation', icone: '✅' },
+  { numero: 1, titre: 'Service', icone: faBroom },
+  { numero: 2, titre: 'Logement', icone: faHouse },
+  { numero: 3, titre: 'Coordonnées', icone: faUser },
+  { numero: 4, titre: 'Confirmation', icone: faCheck },
 ]
+
+const logementIcon = (t) => {
+  if (t === 'Appartement') return faHouse
+  if (t === 'Maison') return faHouseChimney
+  if (t === 'Bureau') return faBuilding
+  if (t === 'Commerce') return faStore
+  return faBox
+}
 
 const illustrations = {
   1: (
@@ -164,7 +178,7 @@ export default function Devis() {
         {/* CARTE D'APPEL */}
         <div className="devis__appel">
           <div className="devis__appel-left">
-            <div className="devis__appel-icon">📋</div>
+            <div className="devis__appel-icon"><FontAwesomeIcon icon={faClipboardList} /></div>
             <div>
               <h3>Obtenez votre devis gratuit</h3>
               <p>Simple, rapide, sans engagement — réponse garantie sous 24h.</p>
@@ -178,21 +192,21 @@ export default function Devis() {
         {/* COORDONNÉES */}
         <div className="devis__coords-grid">
           <a href="tel:0613853326" className="devis__coord-card">
-            <span>📞</span>
+            <FontAwesomeIcon icon={faPhone} />
             <div>
               <strong>06 13 85 33 26</strong>
               <span>Lundi — Vendredi</span>
             </div>
           </a>
           <a href="mailto:kdcleanspro@gmail.com" className="devis__coord-card">
-            <span>✉️</span>
+            <FontAwesomeIcon icon={faEnvelope} />
             <div>
               <strong>kdcleanspro@gmail.com</strong>
               <span>Réponse sous 24h</span>
             </div>
           </a>
           <div className="devis__coord-card">
-            <span>📍</span>
+            <FontAwesomeIcon icon={faLocationDot} />
             <div>
               <strong>Conflans-Sainte-Honorine</strong>
               <span>Île-de-France & régions voisines</span>
@@ -226,7 +240,7 @@ export default function Devis() {
                     className={`devis__step ${etape === e.numero ? 'devis__step--active' : ''} ${etape > e.numero ? 'devis__step--done' : ''}`}
                   >
                     <div className="devis__step-circle">
-                      {etape > e.numero ? '✓' : e.icone}
+                      <FontAwesomeIcon icon={etape > e.numero ? faCheck : e.icone} />
                     </div>
                     <span>{e.titre}</span>
                   </div>
@@ -265,7 +279,7 @@ export default function Devis() {
                           className={`devis__service-card ${form.service === s.label ? 'devis__service-card--active' : ''}`}
                           onClick={() => setForm({ ...form, service: s.label })}
                         >
-                          <span className="devis__service-icon">{s.icon}</span>
+                          <span className="devis__service-icon"><FontAwesomeIcon icon={s.icon} /></span>
                           <strong>{s.label}</strong>
                           <span>{s.desc}</span>
                         </button>
@@ -289,7 +303,7 @@ export default function Devis() {
                             className={`devis__type-btn ${form.type_logement === t ? 'devis__type-btn--active' : ''}`}
                             onClick={() => setForm({ ...form, type_logement: t })}
                           >
-                            {t === 'Appartement' ? '🏠' : t === 'Maison' ? '🏡' : t === 'Bureau' ? '🏢' : t === 'Commerce' ? '🏪' : '📦'} {t}
+                            <FontAwesomeIcon icon={logementIcon(t)} /> {t}
                           </button>
                         ))}
                       </div>

@@ -1,4 +1,6 @@
 import { Link } from 'react-scroll'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faWandMagicSparkles, faHouse, faBuilding, faStar, faLocationDot } from '@fortawesome/free-solid-svg-icons'
 
 export default function Hero() {
   return (
@@ -16,7 +18,7 @@ export default function Hero() {
         {/* CONTENU GAUCHE */}
         <div className="hero__content">
           <div className="hero__badge">
-            ✨ Services de nettoyage professionnels
+            <FontAwesomeIcon icon={faWandMagicSparkles} /> Services de nettoyage professionnels
           </div>
 
           <h1 className="hero__title">
@@ -36,7 +38,7 @@ export default function Hero() {
             </div>
             <div className="hero__stat-divider"></div>
             <div className="hero__stat">
-              <strong>7j/7</strong>
+              <strong>5j/5</strong>
               <span>Disponibilité</span>
             </div>
             <div className="hero__stat-divider"></div>
@@ -71,22 +73,22 @@ export default function Hero() {
         {/* CARTE VISUELLE DROITE */}
         <div className="hero__visual">
           <div className="hero__card">
-            <div className="hero__card-icon">🏠</div>
+            <div className="hero__card-icon"><FontAwesomeIcon icon={faHouse} /></div>
             <h3>Nettoyage résidentiel</h3>
             <p>Appartements, maisons, fin de bail</p>
           </div>
           <div className="hero__card">
-            <div className="hero__card-icon">🏢</div>
+            <div className="hero__card-icon"><FontAwesomeIcon icon={faBuilding} /></div>
             <h3>Nettoyage professionnel</h3>
             <p>Bureaux, commerces, locaux</p>
           </div>
           <div className="hero__card">
-            <div className="hero__card-icon">✨</div>
+            <div className="hero__card-icon"><FontAwesomeIcon icon={faStar} /></div>
             <h3>Grand nettoyage</h3>
             <p>Remise en état, après travaux</p>
           </div>
           <div className="hero__card hero__card--highlight">
-            <div className="hero__card-icon">📍</div>
+            <div className="hero__card-icon"><FontAwesomeIcon icon={faLocationDot} /></div>
             <h3>Île-de-France</h3>
             <p>& régions voisines</p>
           </div>

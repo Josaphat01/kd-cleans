@@ -1,4 +1,6 @@
 import { Link } from 'react-scroll'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faLocationDot, faPhone, faEnvelope, faClock, faClipboardList } from '@fortawesome/free-solid-svg-icons'
 
 const navLinks = [
   { label: 'Accueil', to: 'hero' },
@@ -60,23 +62,23 @@ export default function Footer() {
             </p>
             <div className="footer__coords">
               <div className="footer__coord">
-                <span>📍</span>
+                <FontAwesomeIcon icon={faLocationDot} />
                 <span>10 rue Henri Spysschaert, Conflans-Sainte-Honorine</span>
               </div>
               <a href="tel:0613853326" className="footer__coord footer__coord--link">
-                <span>📞</span>
+                <FontAwesomeIcon icon={faPhone} />
                 <span>06 13 85 33 26</span>
               </a>
               <a href="mailto:kdcleanspro@gmail.com" className="footer__coord footer__coord--link">
-                <span>✉️</span>
+                <FontAwesomeIcon icon={faEnvelope} />
                 <span>kdcleanspro@gmail.com</span>
               </a>
               <div className="footer__coord">
-                <span>🕐</span>
+                <FontAwesomeIcon icon={faClock} />
                 <span>Lundi — Vendredi</span>
               </div>
               <div className="footer__coord">
-                <span>📋</span>
+                <FontAwesomeIcon icon={faClipboardList} />
                 <span>SIRET : 101 909 232 000 15</span>
               </div>
             </div>
